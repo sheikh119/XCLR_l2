@@ -4,7 +4,7 @@ import l2_cache_pkg::*;
 
 module comparator (
     // Tag from the current request (passed from Stage 1/2)
-    input  logic [17:0]  req_tag,     
+    input  addr_split_t  req_tag,     
 
     // Metadata from all 4 ways (read in Stage 1)
     input  cache_meta_t  meta_w0, 
@@ -21,10 +21,10 @@ module comparator (
 
     always_comb begin
         // Parallel comparison: Tag must match AND Valid bit must be high
-        match[0] = meta_w0.valid && (meta_w0.tag == req_tag);
-        match[1] = meta_w1.valid && (meta_w1.tag == req_tag);
-        match[2] = meta_w2.valid && (meta_w2.tag == req_tag);
-        match[3] = meta_w3.valid && (meta_w3.tag == req_tag);
+        match[0] = meta_w0.valid && (meta_w0.tag == req_tag.tag);
+        match[1] = meta_w1.valid && (meta_w1.tag == req_tag.tag);
+        match[2] = meta_w2.valid && (meta_w2.tag == req_tag.tag);
+        match[3] = meta_w3.valid && (meta_w3.tag == req_tag.tag);
 
         // Reduction OR: Are there any matches?
         hit = |match;

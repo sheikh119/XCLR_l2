@@ -1,8 +1,6 @@
 import l2_cache_pkg::*;
  
 module input_arbiter (
-    input  logic clk,
-    input  logic rst_n,
  
     input  cache_req_t  cpu_req,
     input  logic        cpu_req_valid,

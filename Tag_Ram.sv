@@ -7,16 +7,16 @@ module tag_ram (
 
     // Read Port — Stage 1 (Combinational)
     input  logic [6:0]  rd_index,
-    output cache_meta_t rd_meta_w0, 
-    output cache_meta_t rd_meta_w1, 
-    output cache_meta_t rd_meta_w2, 
+    output cache_meta_t rd_meta_w0,
+    output cache_meta_t rd_meta_w1,
+    output cache_meta_t rd_meta_w2,
     output cache_meta_t rd_meta_w3,
 
     // Write Port — Stage 3 (Synchronous)
     input  logic        wr_en,
     input  logic [6:0]  wr_index,
     input  logic [1:0]  wr_way,
-    input  cache_meta_t wr_meta  // Single struct for all write data
+    input  cache_meta_t wr_meta
 );
 
     // Storage: 128 sets, each containing 4 way-structs
@@ -33,7 +33,7 @@ module tag_ram (
         if (!rst_n) begin
             for (int s = 0; s < 128; s++) begin
                 for (int w = 0; w < 4; w++) begin
-                    mem[s][w] <= '0; // Initializes tag, valid, and dirty to 0
+                    mem[s][w] <= '0;
                 end
             end
         end else if (wr_en) begin
